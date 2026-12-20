@@ -1,0 +1,14 @@
+spacy
+sentence-transformers
+torch
+aiohttp
+psycopg2-binary
+rank-bm25
+pypdf
+python-docx
+beautifulsoup4
+Flask
+openai
+requests
+gunicorn
+fastmcp

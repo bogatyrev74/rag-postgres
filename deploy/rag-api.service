@@ -1,0 +1,32 @@
+[Unit]
+Description=Flask RAG & MCP Proxy API Service
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/rag-api
+RuntimeDirectory=rag-api
+Environment="PATH=/var/www/rag-api/.venv/bin"
+Environment="OPENAI_API_KEY=CHANGE_ME"
+Environment="DB_TYPE=postgres"
+Environment="DB_CONN=postgresql://rag_user:CHANGE_ME@10.0.0.7:5432/rag_db"
+Environment="LLM_URL=http://10.0.0.5/v1"
+ExecStart=/var/www/rag-api/.venv/bin/gunicorn \
+    --workers 4 \
+    --threads 2 \
+    --worker-class gthread \
+    --bind unix:/run/rag-api/rag-api.sock \
+    --access-logfile /var/log/rag-api/access.log \
+    --error-logfile /var/log/rag-api/error.log \
+    --umask 007 \
+    --timeout 120 \
+    app:app
+
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
